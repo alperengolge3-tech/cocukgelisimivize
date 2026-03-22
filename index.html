@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çocuk Gelişimi — Vize Çalışma Rehberi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1D9E75;--green-light:#E1F5EE;--green-dark:#0F6E56;
+  --purple:#7F77DD;--purple-light:#EEEDFE;
+  --coral:#D85A30;--coral-light:#FAECE7;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --blue:#378ADD;--blue-light:#E6F1FB;
+  --gray:#888780;--gray-light:#F1EFE8;
+  --text:#1a1a1a;--text2:#555;--text3:#888;
+  --border:#e0e0e0;--bg:#fafafa;--card:#fff;
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.top-nav{background:#fff;border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.top-nav .logo{font-size:16px;font-weight:600;color:var(--green);padding:1rem 0;white-space:nowrap}
+.top-nav a{font-size:13px;color:var(--text2);text-decoration:none;padding:1rem 0;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s}
+.top-nav a:hover,.top-nav a.active{color:var(--green);border-bottom-color:var(--green)}
+.hero{background:linear-gradient(135deg,#E1F5EE 0%,#EEEDFE 100%);padding:3rem 2rem;text-align:center}
+.hero h1{font-size:28px;font-weight:700;color:var(--text);margin-bottom:8px}
+.hero p{font-size:15px;color:var(--text2);max-width:600px;margin:0 auto 1.5rem}
+.badge-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badge{font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500}
+.badge-g{background:var(--green-light);color:var(--green-dark)}
+.badge-p{background:var(--purple-light);color:#3C3489}
+.badge-a{background:var(--amber-light);color:#633806}
+.container{max-width:960px;margin:0 auto;padding:2rem}
+.section{margin-bottom:3rem}
+.section-title{font-size:20px;font-weight:600;color:var(--text);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:12px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.card p,.card li{font-size:14px;color:var(--text2);line-height:1.7}
+.card ul{padding-left:1.25rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.accent-g{border-left:3px solid var(--green)}
+.accent-p{border-left:3px solid var(--purple)}
+.accent-c{border-left:3px solid var(--coral)}
+.accent-a{border-left:3px solid var(--amber)}
+.accent-b{border-left:3px solid var(--blue)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.tag-g{background:var(--green-light);color:var(--green-dark)}
+.tag-p{background:var(--purple-light);color:#3C3489}
+.tag-c{background:var(--coral-light);color:#712B13}
+.tag-a{background:var(--amber-light);color:#633806}
+.tag-b{background:var(--blue-light);color:#185FA5}
+.reflex-table{width:100%;border-collapse:collapse;font-size:13px}
+.reflex-table th{background:var(--green-light);color:var(--green-dark);padding:8px 12px;text-align:left;font-weight:600}
+.reflex-table td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.reflex-table tr:last-child td{border-bottom:none}
+.reflex-table tr:hover td{background:var(--gray-light)}
+.piaget-stage{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+.piaget-header{padding:12px 16px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.piaget-body{padding:12px 16px;font-size:13px;color:var(--text2);border-top:1px solid var(--border)}
+.piaget-body ul{padding-left:1.25rem}
+.piaget-body li{margin-bottom:4px}
+.ph-1{background:var(--blue-light)}
+.ph-2{background:var(--amber-light)}
+.ph-3{background:var(--green-light)}
+.ph-4{background:var(--purple-light)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.compare-card h4{font-size:15px;font-weight:600;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid}
+.compare-card.piaget h4{border-color:var(--blue);color:var(--blue)}
+.compare-card.vygotsky h4{border-color:var(--purple);color:var(--purple)}
+.compare-card.bruner h4{border-color:var(--coral);color:var(--coral)}
+.compare-card li{font-size:13px;color:var(--text2);margin-bottom:6px}
+.motor-table{width:100%;border-collapse:collapse;font-size:13px}
+.motor-table th{background:var(--green-light);color:var(--green-dark);padding:8px 12px;text-align:left;font-weight:600}
+.motor-table td{padding:8px 12px;border-bottom:1px solid var(--border)}
+.motor-table tr:hover td{background:var(--gray-light)}
+.key-term{display:inline-block;background:var(--green-light);color:var(--green-dark);padding:2px 8px;border-radius:4px;font-weight:600;font-size:13px;margin:2px}
+.timeline{position:relative;padding-left:1.5rem}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:1.25rem}
+.tl-item::before{content:'';position:absolute;left:-1.15rem;top:6px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 2px var(--green)}
+.tl-item h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.tl-item p{font-size:13px;color:var(--text2)}
+.highlight-box{background:var(--amber-light);border:1px solid #FAC775;border-radius:var(--radius-sm);padding:1rem;font-size:13px;color:#412402}
+.highlight-box strong{color:#633806}
+.quiz-mini{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:12px}
+.quiz-mini p{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text)}
+.qm-opt{padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;cursor:pointer;margin-bottom:6px;transition:all 0.15s;color:var(--text2)}
+.qm-opt:hover{border-color:var(--green);background:var(--green-light);color:var(--green-dark)}
+.qm-correct{border-color:#3B6D11!important;background:#EAF3DE!important;color:#27500A!important}
+.qm-wrong{border-color:#A32D2D!important;background:#FCEBEB!important;color:#791F1F!important}
+.qm-fb{font-size:12px;margin-top:6px;padding:6px 10px;border-radius:var(--radius-sm);display:none}
+.footer{background:#fff;border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;font-size:13px;color:var(--text3)}
+@media(max-width:640px){
+  .grid2,.grid3,.compare-grid{grid-template-columns:1fr}
+  .hero{padding:2rem 1rem}
+  .container{padding:1rem}
+  .hero h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="logo">🧠 Çocuk Gelişimi</div>
+  <a href="#temel" onclick="scrollTo('temel')">Temel Kavramlar</a>
+  <a href="#fiziksel" onclick="scrollTo('fiziksel')">Fiziksel & Motor</a>
+  <a href="#refleksler" onclick="scrollTo('refleksler')">Refleksler</a>
+  <a href="#bilissel" onclick="scrollTo('bilissel')">Bilişsel Gelişim</a>
+  <a href="#kuramlar" onclick="scrollTo('kuramlar')">Kuramlar</a>
+  <a href="#pratik" onclick="scrollTo('pratik')">Pratik Sorular</a>
+</nav>
+
+<div class="hero">
+  <h1>Çocuk Gelişimi Vize Çalışma Rehberi</h1>
+  <p>Dr. Kadriye Yıldız ders notlarından derlenen kapsamlı özet. Fiziksel, motor ve bilişsel gelişim konularını bir arada bulacaksın.</p>
+  <div class="badge-row">
+    <span class="badge badge-g">Fiziksel Gelişim</span>
+    <span class="badge badge-p">Motor Gelişim</span>
+    <span class="badge badge-a">Bilişsel Gelişim</span>
+    <span class="badge badge-g">Piaget & Vygotsky</span>
+    <span class="badge badge-p">Refleksler</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- TEMEL KAVRAMLAR -->
+<section class="section" id="temel">
+  <div class="section-title">📚 Temel Kavramlar</div>
+
+  <div class="grid2">
+    <div class="card accent-g">
+      <span class="tag tag-g">BÜYÜME</span>
+      <h3>Büyüme</h3>
+      <p>Nicel değişimdir. Boy, kilo ve organ hacmi artışı gibi ölçülebilir fizyolojik değişikliklerdir. Döllenme ile başlar, ergenliğin bitimine kadar devam eder.</p>
+    </div>
+    <div class="card accent-p">
+      <span class="tag tag-p">GELİŞİM</span>
+      <h3>Gelişim</h3>
+      <p>Hem nitel hem nicel değişimleri kapsar. Döllenme ile başlayıp ölümle son bulan yaşam döngüsü içinde fiziksel, motor, bilişsel, dil, sosyal ve duygusal alanlardaki tüm edinimler.</p>
+    </div>
+    <div class="card accent-c">
+      <span class="tag tag-c">OLGUNLAŞMA</span>
+      <h3>Olgunlaşma</h3>
+      <p>Kalıtıma dayalı biyolojik hazır oluştur. Öğrenmeden bağımsız, genetik yolla doğuştan getirilen ve zamanı geldiğinde kendiliğinden gerçekleşen biyolojik değişiklikler.</p>
+    </div>
+    <div class="card accent-a">
+      <span class="tag tag-a">ÖĞRENME</span>
+      <h3>Öğrenme</h3>
+      <p>Bireyin çevresiyle belli düzeyde etkileşimleri sonucunda meydana gelen nispeten kalıcı davranış değişikliğidir.</p>
+    </div>
+    <div class="card accent-b">
+      <span class="tag tag-b">HAZIRBULUŞ</span>
+      <h3>Hazırbulunuşluk</h3>
+      <p>Bireyin bir öğrenmeyi gerçekleştirebilmesi için gerekli ön koşullara sahip olmasıdır. Olgunlaşma ve öğrenmenin etkileşiminin ürünüdür.</p>
+    </div>
+    <div class="card accent-g">
+      <span class="tag tag-g">KRİTİK DÖNEM</span>
+      <h3>Kritik & Hassas Dönem</h3>
+      <p><strong>Kritik dönem:</strong> Kaçırıldığında telafisi zor olan dönem.<br><strong>Hassas dönem:</strong> Öğrenmeye en açık zaman aralığı.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔑 Gelişimin 8 Temel İlkesi</h3>
+    <div class="grid2" style="margin-top:8px">
+      <ul>
+        <li>Kalıtım ve çevrenin etkileşimiyle gerçekleşir</li>
+        <li>Süreklidir ve aşamalar halinde gerçekleşir</li>
+        <li>Nöbetleşe devam eder</li>
+        <li>Baştan ayağa ve içten dışa doğrudur</li>
+      </ul>
+      <ul>
+        <li>Genelden özele, bütünden parçaya doğrudur</li>
+        <li>Kritik dönemler vardır</li>
+        <li>Bütünlük içerisinde gerçekleşir</li>
+        <li>Bireysel farklılıklar vardır</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📅 Gelişim Dönemleri Özeti</h3>
+    <div class="timeline" style="margin-top:12px">
+      <div class="tl-item"><h4>Doğum Öncesi Dönem</h4><p>Zigot (0–2 hafta) → Embriyo (3–8 hafta) → Fetüs (9. hafta–doğum)</p></div>
+      <div class="tl-item"><h4>Bebeklik Dönemi (0–2 Yaş)</h4><p>Hızlı fiziksel büyüme, bağlanma, ilk dil gelişimi, temel güven duygusu</p></div>
+      <div class="tl-item"><h4>İlk Çocukluk / Okul Öncesi (2–6 Yaş)</h4><p>Dil hızlanır, sembolik oyun, öz bakım becerileri, benmerkezci düşünme</p></div>
+      <div class="tl-item"><h4>Orta Çocukluk / Okul Dönemi (6–12 Yaş)</h4><p>Akademik beceriler, akran ilişkileri, kurallı oyunlar, mantıksal düşünme</p></div>
+      <div class="tl-item"><h4>Ergenlik Dönemi (12–18 Yaş)</h4><p>Hızlı fiziksel değişim, kimlik gelişimi, duygusal dalgalanmalar, soyut düşünme</p></div>
+      <div class="tl-item"><h4>Genç Yetişkinlik (18–30 Yaş)</h4><p>Meslek seçimi, yakın ilişkiler, bağımsız yaşam</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FİZİKSEL & MOTOR GELİŞİM -->
+<section class="section" id="fiziksel">
+  <div class="section-title">💪 Fiziksel & Motor Gelişim</div>
+
+  <div class="card accent-g">
+    <h3>Fiziksel Gelişim Nedir?</h3>
+    <p>Bedende baştan ayağa ve içten dışa doğru gerçekleşen kontrollü ilerleyiştir. Organların gelişmesi, kemik yapısındaki değişimler, boy uzunluğunun artması, dişlerin çıkması ve beyin gelişimini kapsar.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card accent-p">
+      <span class="tag tag-p">BÜYÜK KAS</span>
+      <h3>Büyük Kas Motor Becerileri</h3>
+      <p>Baş, gövde, kol ve bacakların hareketlerini içerir. "Kaba motor" olarak da adlandırılır. Üç grupta incelenir:</p>
+      <ul style="margin-top:8px">
+        <li><strong>Lokomotor:</strong> Yürüme, koşma (yer değiştirme)</li>
+        <li><strong>Lokomotor olmayan:</strong> Dönme, eğilme, salınım</li>
+        <li><strong>Denge:</strong> Belirli bir pozisyonu sürdürme</li>
+      </ul>
+    </div>
+    <div class="card accent-c">
+      <span class="tag tag-c">KÜÇÜK KAS</span>
+      <h3>Küçük Kas Motor Becerileri</h3>
+      <p>"İnce motor" ya da "manipülatif beceriler" olarak da adlandırılır.</p>
+      <ul style="margin-top:8px">
+        <li>El ve ayak kullanma becerileri</li>
+        <li>Tutma, kavrama, yazma, yırtma, kesme</li>
+        <li>Piyano çalma, top kontrolü</li>
+        <li>Nesne kontrol becerileri</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Motor Becerilerin Kazanılma Yaşları (Seçme)</h3>
+    <table class="motor-table" style="margin-top:10px">
+      <tr><th>Ay</th><th>Motor Beceri</th></tr>
+      <tr><td>1. ay</td><td>Yüzükoyun pozisyonda çenesini hafifçe kaldırma</td></tr>
+      <tr><td>4. ay</td><td>Kucakta destekle oturma</td></tr>
+      <tr><td>7. ay</td><td>Desteksiz oturma</td></tr>
+      <tr><td>9. ay</td><td>Eşyalara tutunarak ayakta durma · Emekleme</td></tr>
+      <tr><td>11. ay</td><td>Tek başına ayakta durma</td></tr>
+      <tr><td>12. ay</td><td>Elinden tutulduğunda yürüme</td></tr>
+      <tr><td>13. ay</td><td>Tek başına yürüme</td></tr>
+      <tr><td>25–36 ay</td><td>Çift ayak sıçrama · Geri geri yürüme · Duran topa tekme</td></tr>
+      <tr><td>49–60 ay</td><td>Tek ayak üzerinde durma · Top zıplatma · İpten atlama</td></tr>
+      <tr><td>61–72 ay</td><td>Büyük harf çizebilme · Denge tahtasında yürüme</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🔑 Motor Gelişim Terimleri</h3>
+    <div class="grid3" style="margin-top:8px">
+      <div style="font-size:13px"><strong>Motor Beceri:</strong><br>Deneyim ve öğrenmenin etkisiyle doğru şekilde yapılan hareket</div>
+      <div style="font-size:13px"><strong>Denge:</strong><br>Vücudun sabit ya da hareket halinde konumunu koruma hali</div>
+      <div style="font-size:13px"><strong>Koordinasyon:</strong><br>Beden organları arasındaki eşgüdüm; olgunlaşma ve çevreye bağlı</div>
+    </div>
+  </div>
+
+  <div class="card accent-a">
+    <h3>Gallahue'nün Kum Saati Modeli</h3>
+    <p style="margin-bottom:8px">Motor gelişim dönemlerini kum saati metaforuyla açıklar. Kuma iki kaynaktan dolum yapılır:</p>
+    <div class="grid2" style="margin-top:8px">
+      <div style="font-size:13px"><strong>Kalıtım haznesi:</strong> Kapağı vardır → genetik donanım sınırlıdır</div>
+      <div style="font-size:13px"><strong>Çevre haznesi:</strong> Kapağı yoktur → daha fazla kum eklenebilir</div>
+    </div>
+    <p style="margin-top:10px;font-size:13px"><strong>Dönemler:</strong> Refleksif Hareketler → İlkel Hareketler → Temel Hareketler → Özelleşmiş Hareketler</p>
+  </div>
+</section>
+
+<!-- REFLEKSLER -->
+<section class="section" id="refleksler">
+  <div class="section-title">⚡ Yenidoğan Refleksleri</div>
+
+  <div class="highlight-box" style="margin-bottom:16px">
+    <strong>Önemli:</strong> Refleksler belirli bir hız ve sırayla ortaya çıkar ve kaybolurlar. Bebeğin hareket yoluyla bilgi toplayabildiği, yiyecek arayabildiği ve korunma bulabildiği temel araçlardır.
+  </div>
+
+  <table class="reflex-table">
+    <tr>
+      <th>Refleks Adı</th>
+      <th>Nasıl Tetiklenir?</th>
+      <th>Tepki</th>
+      <th>Amacı</th>
+      <th>Kaybolma</th>
+    </tr>
+    <tr>
+      <td><strong>Moro</strong></td>
+      <td>Başın ani düşmesi ya da gürültü</td>
+      <td>Kolları açar, sonra kucaklar gibi çeker</td>
+      <td>Anneye yapışmaya yardım</td>
+      <td>6. ay</td>
+    </tr>
+    <tr>
+      <td><strong>Tonik Boyun</strong></td>
+      <td>Sırtüstü başın bir yana döndürülmesi</td>
+      <td>Eskrimci gibi uzanma pozisyonu</td>
+      <td>İsteğe bağlı uzanmaya hazırlık</td>
+      <td>4. ay</td>
+    </tr>
+    <tr>
+      <td><strong>Adımlama</strong></td>
+      <td>Ayak düz yüzeye temas</td>
+      <td>Adım atar gibi kaldırıp indirme</td>
+      <td>Yürümeye hazırlık</td>
+      <td>2–4. ay</td>
+    </tr>
+    <tr>
+      <td><strong>Babinski</strong></td>
+      <td>Ayak tabanının çizilmesi</td>
+      <td>Baş parmak dışa, ayak içe</td>
+      <td>Tam olarak bilinmiyor</td>
+      <td>8–12. ay</td>
+    </tr>
+    <tr>
+      <td><strong>Kavrama</strong></td>
+      <td>El ayasına cisim/parmak konması</td>
+      <td>Cismi kavrar</td>
+      <td>İsteğe bağlı kavramaya hazırlık</td>
+      <td>3–4. ay</td>
+    </tr>
+    <tr>
+      <td><strong>Aranma</strong></td>
+      <td>Yanağa dokunulması</td>
+      <td>Baş uyarı tarafına döner</td>
+      <td>Meme başını bulmaya yardım</td>
+      <td>3 hafta</td>
+    </tr>
+    <tr>
+      <td><strong>Emme</strong></td>
+      <td>Ağza parmak konması</td>
+      <td>Ritmik emme</td>
+      <td>Beslenmeye izin verme</td>
+      <td>4. ay (isteğe bağlı emmeye geçiş)</td>
+    </tr>
+    <tr>
+      <td><strong>Göz Kırpma</strong></td>
+      <td>Parlak ışık ya da ani ses</td>
+      <td>Göz kapakları kapanır</td>
+      <td>Gözü koruma</td>
+      <td>Hayat boyu devam eder ✓</td>
+    </tr>
+    <tr>
+      <td><strong>Yüzme</strong></td>
+      <td>Bebek suya yüz aşağı bırakılır</td>
+      <td>Yüzme hareketi ile çekme ve tekmeleme</td>
+      <td>Hayatta kalma</td>
+      <td>4–6. ay</td>
+    </tr>
+  </table>
+
+  <div class="card" style="margin-top:16px">
+    <h3>🔑 Refleksif Hareketler Dönemi (Doğum öncesi – 1 yaş)</h3>
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <span class="tag tag-b">Bilgi Kodlama Evresi (Doğum öncesi – 4. ay)</span>
+        <p style="font-size:13px;margin-top:6px">Gözlemlenebilir, istem dışı hareketler ile karakterizedir. Refleksler bebeğin hareket yoluyla bilgi topladığı temel araçtır.</p>
+      </div>
+      <div>
+        <span class="tag tag-g">Bilgi Kodu Çözme Evresi (4. ay – 1 yaş)</span>
+        <p style="font-size:13px;margin-top:6px">İstemli iskelet hareketleri gelişmeye başlar. Refleksler ilk bilgi edinme kaynakları olma özelliğini korur.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>👁️ Yenidoğanın 5 Duyusu</h3>
+    <div class="grid2" style="margin-top:8px;font-size:13px;color:var(--text2)">
+      <div><strong>Görme:</strong> En az gelişen duyu. Yapılar olgunlaşmamış.</div>
+      <div><strong>Koklama:</strong> Oldukça gelişmiş. Birkaç gün sonra anne kokusunu ayırt eder.</div>
+      <div><strong>İşitme:</strong> Yetişkin seviyesinde değil; 6. aya dek kaynağı bulmada güçlük.</div>
+      <div><strong>Dokunma:</strong> Doğumdan itibaren tümüyle aktif. Anne temasıyla güvenlik hissi.</div>
+      <div><strong>Tat alma:</strong> Tatlıya olumlu, tuzlu/acı/ekşiye olumsuz tepki.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BİLİŞSEL GELİŞİM -->
+<section class="section" id="bilissel">
+  <div class="section-title">🧩 Bilişsel Gelişim</div>
+
+  <div class="card accent-p">
+    <h3>Bilişsel Gelişim Bileşenleri</h3>
+    <div class="grid3" style="margin-top:8px;font-size:13px;color:var(--text2)">
+      <div><span class="key-term">Dikkat</span><br>Zihinsel çabanın uyarıcılara odaklanması</div>
+      <div><span class="key-term">Algı</span><br>Uyarıcıların anlamlandırılması ve yorumlanması</div>
+      <div><span class="key-term">Bellek</span><br>Bilginin depolanması ve geri çağrılması</div>
+      <div><span class="key-term">Biliş</span><br>Bilginin edinim ve kullanım sürecinin tümü</div>
+      <div><span class="key-term">Zekâ</span><br>Doğuştan gelen, öğrenme ve çevre ile şekillenen düşünsel yetenek</div>
+      <div><span class="key-term">Muhakeme</span><br>Mantıksal çıkarım yapma becerisi</div>
+    </div>
+  </div>
+
+  <div class="card accent-b" style="margin-top:12px">
+    <h3>📦 Bilgiyi İşleme Kuramı (Gagne)</h3>
+    <p style="font-size:13px;margin-bottom:10px">Her birey bilgiyi zihninde işleyerek öğrenir. Dört temel soru:</p>
+    <div style="display:flex;gap:8px;align-items:center;font-size:13px;flex-wrap:wrap">
+      <div style="background:var(--blue-light);border-radius:8px;padding:8px 12px;text-align:center;flex:1;min-width:120px">
+        <div style="font-size:11px;color:var(--text3)">1. Aşama</div>
+        <strong>Duyusal Kayıt</strong><br><span style="color:var(--text2);font-size:12px">Duyu organlarından giriş</span>
+      </div>
+      <div style="font-size:18px;color:var(--border)">→</div>
+      <div style="background:var(--amber-light);border-radius:8px;padding:8px 12px;text-align:center;flex:1;min-width:120px">
+        <div style="font-size:11px;color:var(--text3)">2. Aşama</div>
+        <strong>Kısa Süreli Bellek</strong><br><span style="color:var(--text2);font-size:12px">Aktif işleme</span>
+      </div>
+      <div style="font-size:18px;color:var(--border)">→</div>
+      <div style="background:var(--green-light);border-radius:8px;padding:8px 12px;text-align:center;flex:1;min-width:120px">
+        <div style="font-size:11px;color:var(--text3)">3. Aşama</div>
+        <strong>Uzun Süreli Bellek</strong><br><span style="color:var(--text2);font-size:12px">Kalıcı depolama</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KURAMLAR -->
+<section class="section" id="kuramlar">
+  <div class="section-title">🔬 Bilişsel Gelişim Kuramları</div>
+
+  <!-- PIAGET -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="tag tag-b">PİAGET</span>
+    <h3>Piaget ve Bilişsel Gelişim</h3>
+    <div class="grid2" style="margin-top:10px;font-size:13px;color:var(--text2)">
+      <div><strong>Şema:</strong> Bilişsel yapılar; dünyayı anlamlandırma kalıpları</div>
+      <div><strong>Örgütleme:</strong> İnsanlar düşünce süreçlerini organize etme eğilimiyle doğar</div>
+      <div><strong>Özümleme:</strong> Mevcut şemalarla yeni olayları anlamlandırma</div>
+      <div><strong>Uyumsama:</strong> Yeni duruma göre şemaları değiştirme</div>
+      <div><strong>Dengeleme:</strong> Denge → Dengesizlik → Yeniden Denge</div>
+      <div><strong>Olgunlaşma:</strong> Bilişsel gelişim olgunlaşma + yaşantının ürünüdür</div>
+    </div>
+  </div>
+
+  <div class="piaget-stage">
+    <div class="piaget-header ph-1">🔵 1. Duyu-Motor Dönem (0–2 Yaş)</div>
+    <div class="piaget-body">
+      <ul>
+        <li>Çocuk duyular ve motor etkinliklerle çevresiyle iletişime girer</li>
+        <li>Deneme-yanılmadan zihinsel problem çözmeye geçiş</li>
+        <li><strong>Nesnenin sürekliliği</strong> kavramı bu dönemde gelişir</li>
+        <li>1°–2°–3° döngüsel tepkiler sırasıyla gelişir (0–4 ay / 4–8 ay / 8–12 ay)</li>
+        <li>Ertelenmiş taklit ve "-mış gibi" oyunlar dönemin sonunda görülür</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="piaget-stage">
+    <div class="piaget-header ph-2">🟡 2. İşlem Öncesi Dönem (2–7 Yaş)</div>
+    <div class="piaget-body">
+      <div class="grid2">
+        <div>
+          <strong>Sembolik Dönem (2–4 yaş):</strong>
+          <ul>
+            <li>Yokken de nesneleri zihinsel temsil edebilir</li>
+            <li>"-mış gibi" oyunlar (yaratıcılık, empati gelişir)</li>
+            <li>Mecazi anlatımları anlayamaz</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Sezgisel Dönem (4–7 yaş):</strong>
+          <ul>
+            <li>Sezgileriyle akıl yürütür, mantık değil sezi</li>
+            <li>Korunum ilkesi henüz kazanılmamış</li>
+            <li>Dil gelişimi hızlanır</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:13px">
+        <strong>Dönem Özellikleri:</strong>
+        <span class="key-term">Benmerkezcilik</span>
+        <span class="key-term">Animizm</span>
+        <span class="key-term">Tersine çevrilemezlik</span>
+        <span class="key-term">Odaklaşma</span>
+        <span class="key-term">Paralel oyun</span>
+        <span class="key-term">Toplu monolog</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="piaget-stage">
+    <div class="piaget-header ph-3">🟢 3. Somut İşlemler Dönemi (6–12 Yaş)</div>
+    <div class="piaget-body">
+      <ul>
+        <li>Korunum ilkesi kazanılır ✓</li>
+        <li>Tersine çevrilebilirlik ve odaktan uzaklaşma görülür</li>
+        <li>Sınıflamada birden fazla özellik dikkate alınabilir</li>
+        <li>Benmerkezcilikten uzaklaşılır</li>
+        <li>Geçmiş ve gelecek önem kazanır</li>
+        <li>Soyut kavramlarda hâlâ güçlük yaşanır</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="piaget-stage">
+    <div class="piaget-header ph-4">🟣 4. Soyut İşlemler Dönemi (11+ Yaş)</div>
+    <div class="piaget-body">
+      <ul>
+        <li>Soyut kavramlar etkili şekilde kullanılır</li>
+        <li>Varsayımlar kurulabilir, mantıksal sonuçlar çıkarılabilir</li>
+        <li>Ergen benmerkezciliği görülür</li>
+        <li>Somut ve soyut sunumlarda karmaşık sorunlar çözülebilir</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin:12px 0">
+    <strong>Piaget'in 4 Temel Kuralı:</strong> (1) Dönemler değişmez sırayla gelir · (2) Dönemler hiyerarşiktir, her dönem öncekini içerir · (3) Bireysel farklılıklar vardır · (4) Her dönem için tipik gelişim özellikleri vardır.
+  </div>
+
+  <!-- VYGOTSKY -->
+  <div class="card accent-p" style="margin-top:16px">
+    <span class="tag tag-p">VYGOTSKY</span>
+    <h3>Vygotsky ve Bilişsel Gelişim</h3>
+    <div class="grid2" style="margin-top:10px;font-size:13px;color:var(--text2)">
+      <div>
+        <strong>4 Temel İlkesi:</strong>
+        <ul style="margin-top:6px">
+          <li>Çocuk bilgiyi yapılandırır</li>
+          <li>Öğrenme gelişime öncülük eder</li>
+          <li>Dil zihinsel gelişimde kritik rol oynar</li>
+          <li>Gelişim sosyal bağlamından ayrı düşünülemez</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Yakınsak Gelişim Alanı (ZPD):</strong>
+        <p style="margin-top:6px">Tek başına zor ama destekle başarılabilen beceriler.<br>Alt limit: Tek başına yapabilecekler<br>Üst limit: Yetkin destekle yapabilecekler</p>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:13px;color:var(--text2)">
+      <strong>Dil-Düşünce İlişkisi:</strong> Dil ve düşünce başlangıçta bağımsız gelişir. 2–3 yaşında birleşir. Bu birleşmede Piaget'in "benmerkezci konuşma" dediği şeyi Vygotsky "kendine yönelik konuşma" olarak adlandırır.<br><br>
+      <strong>Yapı İskelesi (Scaffolding):</strong> Bireyler öğrenme sürecinde çevreden destek ve yardım alır. Vygotsky'nin çevre vurgusunun en belirgin kavramı.
+    </div>
+  </div>
+
+  <!-- BRUNER -->
+  <div class="card accent-c" style="margin-top:12px">
+    <span class="tag tag-c">BRUNER</span>
+    <h3>Bruner ve Bilişsel Gelişim Kuramı</h3>
+    <div class="grid3" style="margin-top:10px">
+      <div class="card" style="margin-bottom:0">
+        <h3>Eylemsel Dönem<br><small style="font-weight:400;font-size:12px">0–3 yaş</small></h3>
+        <p style="font-size:13px">Çevreyi eylemlerle anlar; atma, ısırma, vurma hareketleri ile nesne ilişkisi kurulur. Piaget'in duyu-motor dönemine benzer.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <h3>İmgesel Dönem<br><small style="font-weight:400;font-size:12px">3–6 yaş</small></h3>
+        <p style="font-size:13px">Görsel bellek gelişmiştir. Çocuklar algıların etkisi altında. Nesneyi görmeden de zihinsel olarak resmedebilirler.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <h3>Sembolik Dönem<br><small style="font-weight:400;font-size:12px">7 yaş+</small></h3>
+        <p style="font-size:13px">Dil, mantık, matematik, müzik sembollerini kullanarak iletişim kurar. Soyut düşünce bu dönemde hâkimdir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KARŞILAŞTIRMA -->
+  <div class="card" style="margin-top:16px">
+    <h3>🔄 Piaget vs Vygotsky — Temel Farklar</h3>
+    <table class="reflex-table" style="margin-top:10px">
+      <tr><th>Konu</th><th>Piaget</th><th>Vygotsky</th></tr>
+      <tr><td>Gelişim odağı</td><td>Bireysel keşif</td><td>Sosyal etkileşim</td></tr>
+      <tr><td>Dil–düşünce</td><td>Düşünce dilden önce gelir</td><td>2–3 yaşta birleşir, dil gelişimi öncülük eder</td></tr>
+      <tr><td>Benmerkezci konuşma</td><td>Gelişimin gerilik belirtisi</td><td>Kendine yönelik konuşma, düşünceye yardımcı</td></tr>
+      <tr><td>Kültür etkisi</td><td>Az vurgu</td><td>Merkezi öneme sahip</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- PRATİK SORULAR -->
+<section class="section" id="pratik">
+  <div class="section-title">❓ Pratik Hızlı Sorular</div>
+
+  <div class="quiz-mini" id="q1">
+    <p>Hangi refleks hayat boyu devam eder?</p>
+    <div class="qm-opt" onclick="ans('q1',this,false)">A) Moro refleksi</div>
+    <div class="qm-opt" onclick="ans('q1',this,true)">B) Göz kırpma refleksi</div>
+    <div class="qm-opt" onclick="ans('q1',this,false)">C) Emme refleksi</div>
+    <div class="qm-opt" onclick="ans('q1',this,false)">D) Kavrama refleksi</div>
+    <div class="qm-fb" id="fb-q1">Göz kırpma refleksi hayat boyu devam eder; gözü güçlü uyarılar ve zararlı maddelerden korur.</div>
+  </div>
+
+  <div class="quiz-mini" id="q2">
+    <p>Piaget'e göre korunum ilkesi hangi dönemde kazanılır?</p>
+    <div class="qm-opt" onclick="ans('q2',this,false)">A) Duyu-motor dönem</div>
+    <div class="qm-opt" onclick="ans('q2',this,false)">B) İşlem öncesi dönem</div>
+    <div class="qm-opt" onclick="ans('q2',this,true)">C) Somut işlemler dönemi</div>
+    <div class="qm-opt" onclick="ans('q2',this,false)">D) Soyut işlemler dönemi</div>
+    <div class="qm-fb" id="fb-q2">Korunum ilkesi somut işlemler döneminde (6–12 yaş) kazanılır. İşlem öncesi dönemde henüz yoktur.</div>
+  </div>
+
+  <div class="quiz-mini" id="q3">
+    <p>Vygotsky'nin "Yapı İskelesi" kavramı neyi ifade eder?</p>
+    <div class="qm-opt" onclick="ans('q3',this,false)">A) Çocuğun bilgiyi tek başına yapılandırması</div>
+    <div class="qm-opt" onclick="ans('q3',this,true)">B) Öğrenme sürecinde çevreden alınan destek</div>
+    <div class="qm-opt" onclick="ans('q3',this,false)">C) Denge → Dengesizlik → Yeniden denge süreci</div>
+    <div class="qm-opt" onclick="ans('q3',this,false)">D) Nesnenin sürekliliği kavramı</div>
+    <div class="qm-fb" id="fb-q3">Yapı İskelesi, bireylerin öğrenme sürecinde çevreden (yetişkin ya da akranlardan) destek almasını ifade eder.</div>
+  </div>
+
+  <div class="quiz-mini" id="q4">
+    <p>Bruner'in "İmgesel Dönem"i hangi yaş aralığını kapsar?</p>
+    <div class="qm-opt" onclick="ans('q4',this,false)">A) 0–3 yaş</div>
+    <div class="qm-opt" onclick="ans('q4',this,true)">B) 3–6 yaş</div>
+    <div class="qm-opt" onclick="ans('q4',this,false)">C) 6–10 yaş</div>
+    <div class="qm-opt" onclick="ans('q4',this,false)">D) 7 yaş ve üzeri</div>
+    <div class="qm-fb" id="fb-q4">Bruner'in imgesel dönemi 3–6 yaştır; Piaget'in işlem öncesi dönemine karşılık gelir.</div>
+  </div>
+
+  <div class="quiz-mini" id="q5">
+    <p>Gelişimin temel ilkelerinden birine göre gelişim hangi yönde ilerler?</p>
+    <div class="qm-opt" onclick="ans('q5',this,false)">A) Özelden genele, parçadan bütüne</div>
+    <div class="qm-opt" onclick="ans('q5',this,true)">B) Genelden özele, bütünden parçaya</div>
+    <div class="qm-opt" onclick="ans('q5',this,false)">C) İçten dışa ve ayaktan başa</div>
+    <div class="qm-opt" onclick="ans('q5',this,false)">D) Sağdan sola ve yukarıdan aşağıya</div>
+    <div class="qm-fb" id="fb-q5">Gelişimin temel ilkelerinden: gelişim genelden özele, bütünden parçaya doğrudur.</div>
+  </div>
+
+</section>
+
+</div><!-- /container -->
+
+<div class="footer">
+  Dr. Kadriye Yıldız — Çocuk Gelişimi Ders Notlarından Derlendi &nbsp;|&nbsp; Vize Çalışma Rehberi
+</div>
+
+<script>
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+const answered={};
+function ans(qid, el, correct){
+  if(answered[qid]) return;
+  answered[qid]=true;
+  const fb=document.getElementById('fb-'+qid);
+  if(correct){
+    el.classList.add('qm-correct');
+    fb.style.background='#EAF3DE';fb.style.color='#27500A';
+    fb.innerHTML='✓ Doğru! '+fb.innerHTML;
+  } else {
+    el.classList.add('qm-wrong');
+    fb.style.background='#FCEBEB';fb.style.color='#791F1F';
+    fb.innerHTML='✗ Yanlış. '+fb.innerHTML;
+    const opts=el.parentElement.querySelectorAll('.qm-opt');
+    let i=0;
+    opts.forEach(o=>{
+      if(['B','C','D'].includes('') || i===([...opts].indexOf(el))){} 
+    });
+    const allOpts=[...el.parentElement.querySelectorAll('.qm-opt')];
+    allOpts.forEach((o,i)=>{
+      const corrFlag=[false,false,false,false];
+      if(o.innerHTML.includes('Göz kırpma')||o.innerHTML.includes('Somut')||o.innerHTML.includes('çevreden')||o.innerHTML.includes('3–6')||o.innerHTML.includes('bütünden')){
+        o.classList.add('qm-correct');
+      }
+    });
+  }
+  fb.style.display='block';
+  const allOpts=[...el.parentElement.querySelectorAll('.qm-opt')];
+  allOpts.forEach(o=>o.style.pointerEvents='none');
+}
+
+document.querySelectorAll('.top-nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelectorAll('.top-nav a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+window.addEventListener('scroll',()=>{
+  const sections=['temel','fiziksel','refleksler','bilissel','kuramlar','pratik'];
+  let cur='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && window.scrollY>=el.offsetTop-100) cur=id;
+  });
+  document.querySelectorAll('.top-nav a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href')==='#'+cur);
+  });
+});
+</script>
+</body>
+</html>
